@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wallets | Demo Shop</title>
+<link rel="stylesheet" href="style.css"><script src="products.js"></script></head>
+<body><header>Demo Shop</header><div class="grid" id="grid"></div>
+<script>
+document.getElementById('grid').innerHTML = PRODUCTS.map(function (p) {
+  var u = productUrl(p[0]);
+  return '<div class="card"><a href="' + u + '"><div class="img" style="background:' + p[2] + '"></div></a><a href="' + u + '">' + p[1] + '</a></div>';
+}).join('');
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product | Demo Shop</title>
+<link rel="stylesheet" href="style.css"><script src="products.js"></script></head>
+<body><header>Demo Shop</header><div id="main"></div>
+<div id="viewer"><button onclick="document.getElementById('viewer').style.display='none'">&#x2715;</button><div class="big" id="big"></div></div>
+<script>
+var slug = new URLSearchParams(location.search).get('p');
+var p = PRODUCTS.find(function (x) { return x[0] === slug; }) || PRODUCTS[0];
+document.title = p[1] + ' | Demo Shop';
+document.getElementById('big').style.background = p[2];
+document.getElementById('main').innerHTML =
+  '<div class="photo" style="background:' + p[2] + '" onclick="openViewer()"></div>' +
+  '<h2 style="margin:0 12px">' + p[1] + '</h2><p style="margin:6px 12px">$49.00</p>' +
+  '<button class="bag" onclick="document.getElementById(\'status\').textContent=\'Added to bag\'">Add To Bag</button><p id="status"></p>';
+function openViewer() { document.getElementById('viewer').style.display = 'block'; window.__viewerOpen = true; }
+</script></body></html>
